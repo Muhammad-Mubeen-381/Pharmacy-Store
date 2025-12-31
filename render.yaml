@@ -1,0 +1,48 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: pharmacy-store-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_HOST
+        sync: false  # Set this in Render dashboard
+      - key: DB_USER
+        sync: false  # Set this in Render dashboard
+      - key: DB_PASSWORD
+        sync: false  # Set this in Render dashboard
+      - key: DB_NAME
+        value: pharmacy_store
+      - key: DB_PORT
+        value: 3306
+      - key: JWT_SECRET
+        generateValue: true  # Render will generate a secure secret
+      - key: EMAIL_USER
+        sync: false  # Set this in Render dashboard
+      - key: EMAIL_PASSWORD
+        sync: false  # Set this in Render dashboard
+
+  # Frontend Static Site
+  - type: web
+    name: pharmacy-store-frontend
+    env: static
+    plan: free
+    buildCommand: echo "No build needed"
+    staticPublishPath: ./frontend/pages
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+databases:
+  # MySQL Database
+  - name: pharmacy-store-db
+    databaseName: pharmacy_store
+    plan: free
+    mysqlVersion: "8.0"
+
