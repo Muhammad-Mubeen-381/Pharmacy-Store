@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💊 Pharmacy Store Management System
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
@@ -314,3 +315,7 @@ For support, email support@pharmastore.pk or open an issue in the repository.
 ---
 
 **Made with 💊 for better pharmacy management**
+=======
+# Online-Pharmacy
+A comprehensive full-stack pharmacy management system built with Node.js, Express, MySQL, and vanilla JavaScript. This system provides a complete solution for managing pharmacy operations, including medicine inventory, orders, payments, user management, and administrative controls.
+>>>>>>> 6aa0f720dbdf8d4a5248010fc8b000362c9f5480
